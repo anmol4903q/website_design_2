@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Your Site Title</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    .nav-title {
+  color: #fff;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+/* desktop links */
+.nav-links a {
+  margin-left: 30px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 15px;
+}
+
+.hero-content h2 {
+  font-size: 64px;
+}
+
+
+/* hamburger hidden on desktop */
+.hamburger {
+  display: none;
+  color: #fff;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+.hero-content h2 {
+  font-size: clamp(28px, 7vw, 64px);
+  line-height: 1.25;
+}
+
+
+/* MOBILE MENU */
+.mobile-menu {
+  position: fixed;
+  top: 70px;
+  right: -100%;
+  width: 100%;
+  height: calc(100vh - 70px);
+  background: #1f1b17;
+  display: flex;
+  flex-direction: column;
+  padding: 40px;
+  gap: 25px;
+  transition: right 0.4s ease;
+  z-index: 9998;
+}
+
+.mobile-menu a {
+  color: #fff;
+  font-size: 20px;
+  text-decoration: none;
+}
+
+
+@media (max-width: 900px) {
+  header {
+    padding: 0 20px;
+    justify-content: center;
+  }
+
+@media (max-width: 900px) {
+  .hero-content h2 {
+    font-size: 32px;
+    line-height: 1.25;
+  }
+}
+
+
+
+  .nav-title {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .hamburger {
+    display: block;
+    position: absolute;
+    right: 20px;
+  }
+
+  /* FIX SECTIONS FOR MOBILE */
+  .hero-content h2 {
+    font-size: 36px;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .who-page,
+  .contact-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* PAGE FADE */
+body {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+body.fade-in {
+  opacity: 1;
+}
+
+body.fade-out {
+  opacity: 0;
+}
+
+
+/* FADE ANIMATION */
+.fade {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Playfair Display', serif;
+    }
+
+    body {
+      background: #fdf1e6;
+      color: #000;
+    }
+
+    /* FIXED NAVBAR */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  padding: 0 60px;
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 9999;
+}
+
+/* prevent content hiding under fixed bar */
+body {
+  padding-top: 70px;
+}
+
+    /* HERO */
+    .hero {
+      height: 100vh;
+      background: linear-gradient(110deg,#1f1b17 0%,#6f675c 55%,#1f1b17 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #fff;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      padding: 0 20px;
+    }
+
+    .hero-content h2 {
+      font-size: 64px;
+      margin-bottom: 25px;
+    }
+
+    .hero-content p {
+      font-size: 18px;
+      margin-bottom: 40px;
+    }
+
+    .btn {
+      background: #f28b7a;
+      border: none;
+      padding: 16px 42px;
+      border-radius: 40px;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    /* ABOUT */
+    .about-section {
+      min-height: 100vh;
+      background: linear-gradient(110deg,#efe2d2 0%,#b8ad9f 55%,#efe2d2 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .about-card {
+      background: #fdf1e6;
+      max-width: 900px;
+      padding: 80px 70px;
+      text-align: center;
+    }
+
+    .about-card h2 {
+      font-size: 52px;
+      margin-bottom: 25px;
+    }
+
+    .about-card p {
+      max-width: 650px;
+      margin: 0 auto 40px;
+      line-height: 1.7;
+    }
+
+    /* SERVICES */
+    .services-section {
+      padding: 100px 80px;
+    }
+
+    .services-section h2 {
+      font-size: 60px;
+      margin-bottom: 60px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+    }
+
+    .service-card img {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      margin-bottom: 25px;
+    }
+
+    .service-card h3 {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    .price {
+      margin-bottom: 15px;
+    }
+
+    .service-card p {
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    .service-card .btn {
+      width: 100%;
+      padding: 14px;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #fdf1e6;
+      padding: 80px 80px;
+      border-top: 1px solid #e6d8c9;
+    }
+
+    .footer-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .footer-left h3 {
+      font-size: 32px;
+      margin-bottom: 15px;
+    }
+
+    .footer-left a {
+      font-size: 14px;
+      color: #f28b7a;
+      text-decoration: none;
+    }
+
+    .footer-right {
+      display: flex;
+      gap: 120px;
+    }
+
+    .footer-right h4 {
+      font-size: 18px;
+      margin-bottom: 12px;
+    }
+
+    .footer-right p {
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-container {
+        flex-direction: column;
+        gap: 40px;
+      }
+
+      .footer-right {
+        gap: 60px;
+      }
+
+      @media (max-width: 600px) {
+  .hero-content h2 {
+    font-size: 28px;
+    line-height: 1.2;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-content {
+    padding: 0 24px;
+  }
+
+  .hero-content h2 {
+    font-size: clamp(30px, 8.5vw, 36px);
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+  }
+}
+
+@media (max-width: 600px) {
+  .services-section h2 {
+    font-size: clamp(28px, 7vw, 34px);
+    line-height: 1.2;
+    letter-spacing: -0.4px;
+    margin-bottom: 36px;
+    text-align: left;
+  }
+
+  .services-section {
+    padding: 70px 24px;
+  }
+}
+
+
+    }
+  </style>
+
+  <script>
+  function goServices(e) {
+    e.preventDefault();
+    document.getElementById("services")
+      .scrollIntoView({ behavior: "smooth" });
+  }
+</script>
+
+</head>
+<body>
+
+<header>
+  <div class="nav-title">Your Site Title</div>
+
+  <nav class="nav-links">
+    <a href="#services" onclick="goServices(event)">Services</a>
+    <a href="about.html">About</a>
+    <a href="about.html#contact">Contact</a>
+  </nav>
+
+  <div class="hamburger" onclick="toggleMenu()">
+    ☰
+  </div>
+</header>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a>
+  <a href="#services" onclick="goServices(event); toggleMenu()">Services</a>
+  <a href="about.html">About</a>
+  <a href="about.html#contact">Contact</a>
+</div>
+
+<section class="hero fade">
+
+  <div class="hero-content">
+    <h2>Expert Design Solutions<br>for Modern Challenges</h2>
+    <p>
+      Welcome to our design hub, where creativity meets precision.
+      Our expert team crafts innovative solutions that transform spaces
+      and elevate your brand's visual identity.
+    </p>
+    <a href="about.html" class="btn">Learn more</a>
+
+  </div>
+</section>
+
+
+<section class="about-section fade">
+
+  <div class="about-card">
+    <h2>About our company</h2>
+    <p>
+      With a commitment to excellence and innovative craftsmanship,
+      we dedicate ourselves to transforming creative visions into reality.
+      Our team delivers outstanding solutions tailored to your needs.
+    </p>
+    <a href="about.html" class="btn">Learn more</a>
+
+  </div>
+</section>
+
+
+<section class="services-section fade" id="services">
+
+  <h2>Our Services</h2>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <img src="https://images.unsplash.com/photo-1616627988280-9c6bb8c6b4cc">
+      <h3>Basic Service</h3>
+      <div class="price">₹399.00</div>
+      <p>Describe important details like price, value and why it’s unique.</p>
+      <button class="btn">Book</button>
+    </div>
+
+    <div class="service-card">
+      <img src="https://images.unsplash.com/photo-1604079628040-94301bb21b91">
+      <h3>Intermediate Service</h3>
+      <div class="price">₹1499.00</div>
+      <p>Use these sections to showcase different key service values.</p>
+      <button class="btn">Book</button>
+    </div>
+
+    <div class="service-card">
+      <img src="https://images.unsplash.com/photo-1616627455971-00e6e9f3e89b">
+      <h3>Advanced Service</h3>
+      <div class="price">₹1999.00</div>
+      <p>Highlight premium features and advanced design solutions.</p>
+      <button class="btn">Book</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-container">
+    <div class="footer-left">
+      <h3>Project</h3>
+      <a href="#">Made and designed by <br>Host</a>
+    </div>
+
+    <div class="footer-right">
+      <div>
+        <h4>Location</h4>
+        <p>India</p>
+      </div>
+
+      <div>
+        <h4>Contact</h4>
+        <p>xyz@example.com<br>+91 XXXXXXXXX</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Fade on page load
+  window.addEventListener("load", () => {
+    document.querySelectorAll(".fade").forEach(el => {
+      if (el.getBoundingClientRect().top < window.innerHeight) {
+        el.classList.add("show");
+      }
+    });
+  });
+
+  // Fade on scroll
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.2
+  });
+
+  document.querySelectorAll(".fade").forEach(section => {
+    observer.observe(section);
+  });
+</script>
+
+<script>
+  // Fade in on page load
+  window.addEventListener("load", () => {
+    document.body.classList.add("fade-in");
+  });
+
+  // Fade out on link click
+  document.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", function (e) {
+      const href = this.getAttribute("href");
+
+      // allow anchors & external links normally
+      if (!href || href.startsWith("#") || this.target === "_blank") return;
+
+      e.preventDefault();
+      document.body.classList.remove("fade-in");
+      document.body.classList.add("fade-out");
+
+      setTimeout(() => {
+        window.location.href = href;
+      }, 500);
+    });
+  });
+</script>
+
+<script>
+  function toggleMenu() {
+    const menu = document.getElementById("mobileMenu");
+    menu.style.right = menu.style.right === "0%" ? "-100%" : "0%";
+  }
+</script>
+
+
+
+</body>
+</html>

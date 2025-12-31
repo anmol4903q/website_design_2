@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>About – Your Site Title</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+/* PAGE FADE */
+body {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+body.fade-in {
+  opacity: 1;
+}
+
+body.fade-out {
+  opacity: 0;
+}
+
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Playfair Display', serif;
+    }
+
+    body {
+      background: #fdf1e6;
+      color: #000;
+    }
+
+    /* NAVBAR */
+    header {
+      padding: 30px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header a {
+      text-decoration: none;
+      color: #000;
+      margin-left: 30px;
+      font-size: 14px;
+    }
+
+    /* WHO WE ARE */
+    .who-page {
+      padding: 120px 80px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .who-text h2 {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+
+    .who-text p {
+      font-size: 14px;
+      line-height: 1.7;
+      max-width: 420px;
+    }
+
+    .who-image img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    /* CONTACT SECTION */
+    .contact-section {
+      background: #f28b7a;
+      padding: 120px 80px;
+      color: #fff;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+    }
+
+    .contact-text h2 {
+      font-size: 42px;
+      margin-bottom: 20px;
+    }
+
+    .contact-text p {
+      font-size: 14px;
+      max-width: 400px;
+      line-height: 1.6;
+    }
+
+    form {
+      display: grid;
+      gap: 20px;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    input, textarea {
+      padding: 12px;
+      border-radius: 20px;
+      border: 1px solid #000;
+      background: transparent;
+      outline: none;
+    }
+
+    textarea {
+      resize: none;
+      height: 120px;
+    }
+
+    button {
+      width: 120px;
+      padding: 10px;
+      border-radius: 20px;
+      border: none;
+      background: #fff;
+      color: #000;
+      cursor: pointer;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .who-page,
+      .contact-section {
+        grid-template-columns: 1fr;
+        padding: 60px 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <strong>Your Site Title</strong>
+  <nav>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="about.html#contact">Contact</a>
+</nav>
+
+</header>
+
+<section class="who-page fade">
+  <div class="who-text">
+    <h2>Who we are</h2>
+    <p>
+      Schedule a consultation with our experienced design team to explore
+      innovative solutions tailored to your unique needs. Click below to
+      book an appointment and take the first step toward elevating your
+      design project.
+    </p>
+  </div>
+
+  <div class="who-image">
+    <img src="https://images.unsplash.com/photo-1604079628040-94301bb21b91">
+  </div>
+</section>
+
+<section class="contact-section fade" id="contact">
+  <div class="contact-text">
+    <h2>Contact us</h2>
+    <p>
+      Interested in working together? Fill out the form and we will be in
+      touch shortly. We can’t wait to hear from you.
+    </p>
+  </div>
+
+  <form>
+    <div class="row">
+      <input type="text" placeholder="First Name">
+      <input type="text" placeholder="Last Name">
+    </div>
+
+    <input type="email" placeholder="Email">
+    <textarea placeholder="Message"></textarea>
+
+    <button>Submit</button>
+  </form>
+</section>
+
+<script>
+  // Fade on page load
+  window.addEventListener("load", () => {
+    document.querySelectorAll(".fade").forEach(el => {
+      if (el.getBoundingClientRect().top < window.innerHeight) {
+        el.classList.add("show");
+      }
+    });
+  });
+
+  // Fade on scroll
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.2
+  });
+
+  document.querySelectorAll(".fade").forEach(section => {
+    observer.observe(section);
+  });
+</script>
+
+<script>
+  // Fade in on page load
+  window.addEventListener("load", () => {
+    document.body.classList.add("fade-in");
+  });
+
+  // Fade out on link click
+  document.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", function (e) {
+      const href = this.getAttribute("href");
+
+      // allow anchors & external links normally
+      if (!href || href.startsWith("#") || this.target === "_blank") return;
+
+      e.preventDefault();
+      document.body.classList.remove("fade-in");
+      document.body.classList.add("fade-out");
+
+      setTimeout(() => {
+        window.location.href = href;
+      }, 500);
+    });
+  });
+</script>
+
+<script>
+  function toggleMenu() {
+    const menu = document.getElementById("mobileMenu");
+    menu.style.right = menu.style.right === "0%" ? "-100%" : "0%";
+  }
+</script>
+
+
+
+</body>
+</html>
+
